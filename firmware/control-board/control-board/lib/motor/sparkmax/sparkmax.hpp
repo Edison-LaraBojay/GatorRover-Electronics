@@ -13,7 +13,7 @@ public:
     using Config = SparkMaxConfig;
 
     SparkMax(const char* name, const CanDeviceConnector& connector, const Config& config)
-        : MotorController(name), config_(config) {}
+        : MotorController(name), can_(connector), config_(config) {}
 
     bool begin() override {
         status_ = DeviceStatus::Ok;
@@ -54,6 +54,7 @@ private:
         return v > limit ? limit : (v < -limit ? -limit : v);
     }
 
+    const CanDeviceConnector& can_;
     const Config config_;
     float target_rpm_ = 0.0f;
 

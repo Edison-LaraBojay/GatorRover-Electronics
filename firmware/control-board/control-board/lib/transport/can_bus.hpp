@@ -28,5 +28,5 @@ enum class CanPort : uint8_t {
 // Connector for a device on a CAN bus: the shared bus plus its id on it.
 struct CanDeviceConnector {
     CanBus& bus;
-    uint8_t id;
+    uint8_t device_id;
 };
